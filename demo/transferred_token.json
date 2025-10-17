@@ -1,0 +1,344 @@
+{
+  "state": {
+    "predicate": "830081009821021847186b01188f187518b108184e184b182b18d6185218a7184718a3187d18e918721871188318bc18fe18411318fe0b189318901876187e18351843",
+    "data": [
+      66,
+      111,
+      98,
+      39,
+      115,
+      32,
+      116,
+      111,
+      107,
+      101,
+      110,
+      32,
+      49,
+      55,
+      54,
+      48,
+      52,
+      56,
+      49,
+      54,
+      52,
+      56,
+      56,
+      50,
+      48
+    ]
+  },
+  "genesis": {
+    "data": {
+      "tokenId": "0000000000000000186e7cbb5916f928d260075ab81631685db386364707a13a",
+      "tokenType": "4558414d504c455f544f4b454e",
+      "tokenData": "496e697469616c20746f6b656e2064617461",
+      "recipient": "DIRECT://0000bf751eba49bf274d80877281a573d97a7b88b25f07ec6b248b22e3e4029a8a80",
+      "salt": "73616c745f31373630343831363438343433",
+      "recipientDataHash": "00003f6c08ca74ccea2ac15bedffba819a7b4e3b1138fa63966717f296a50f14aa6c"
+    },
+    "inclusionProof": {
+      "merkleTreePath": {
+        "root": "00004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a",
+        "steps": [
+          {
+            "path": "115793133783249255917268826254580338451981684851200481572656914377716414774626",
+            "sibling": [
+              "78aa8a31682339f6a1cd7a4c455550a0fb1efeee2f0a80c51aeda2cad4bb313d"
+            ],
+            "branch": [
+              "0000791a104be3ef09df86fb90f93130cbfb50398479bbb1514044b4b18d40abde85"
+            ]
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "f7b671805c0ee00f76eab01a7bef9410c5831257036035ae08a39b029aaad396"
+            ],
+            "branch": []
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "7449b1bb88af347bc3c1984f2ca0f299f125484542409dcb1798867e0aef0a78"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "9d9db3bc7edc470d2cff296f7a3eb418a1fe576163c0b0f7a90d875175378cbe"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "560a835903d930cb71d7ea85a656d4492253063e992124272865839ee497d410"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "f73138c4f1b4e3e3e9e5e6ee0a503fe881b86be7bea78e42fd8a6ba5b1dc20f4"
+            ],
+            "branch": []
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "442d5dd9d57a98752e93b10591edb148d250ac041abfac49bae260c030f4b78e"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "8f06fe1af4986c781844699466a13dc2ee5ab48478a27f1ff2b175fb606c5d96"
+            ],
+            "branch": []
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "e3c2e63aa2cc86696c95fc068c0070e6fc2163cacec1f1bfcb7be71a7566fc98"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "7654dffe2395b9224fad43428484ae6f6336e3f12485adc1d41ba83d08eded01"
+            ],
+            "branch": []
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "ecb5f5cb79eb976ad60fdf313f032cf213b7677d6b45fab7cff2c4a5da09aa47"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "52cdce54de35fa7f224886bb1e21aa36f90d0b88b8867297d58cd8bc222a05c7"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "0788d32571872a5d09a4d24faa27e632ca428c58d53bdcf02babfccf123e23b7"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "bcc5fb5608f76fc30869e811c93f0f39cf3193197b88950c712ce71e311d6065"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "00230cfee26a5b6b623eeed5bc516153da714cc3ccb5f927920f21a407069617"
+            ],
+            "branch": []
+          },
+          {
+            "path": "3",
+            "sibling": [
+              "ba2067d0d699ca4709bc11162b6680f5aa5463bf7776d91e4913cec3dd2f7505"
+            ],
+            "branch": []
+          },
+          {
+            "path": "2",
+            "sibling": [
+              "5c3d7e3a2a622e106a934d77872f736f47af3353f31d5520409dd7796b72c024"
+            ],
+            "branch": []
+          }
+        ]
+      },
+      "authenticator": {
+        "algorithm": "secp256k1",
+        "publicKey": "02cf6e9c2074751e13f12968211503c8e32073bfc50603b8c7cc28782a0131b3e3",
+        "signature": "84f0fcda3e669bcd5303ad8340f423f0831bc1eafbd9c9b817e02b5ffc2786d657806f8a17ed2ea4face07482aa35918765ab477ad7ac603d90e69298d26bf3900",
+        "stateHash": "0000ef2ab3b501ef66118709a32fb95ff726b976537e9b83c8fde3a8865ba64a1b82"
+      },
+      "transactionHash": "0000f3d92f23afbdfeace8e077b322f10fb29e071aed230fbd65dd638fe5252cdc05",
+      "unicityCertificate": "d903ef8701d903f08a011a0008f94000582200004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a582200004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a401a68eed16af600f65820a087b60cf6f37bc61eedc49df8d710af40b792ad6999abcd8ec31dab8c7aae35582006fb06b1e4a90313b8017f19b5586dbb9e1a6fd50b9701d8f2b3b41efed1c15382418080d903f683010780d903e98801031a0035d941001a68eed16d58209caf3b32d42ecb669c9756ec332be8bb269f2c4a3beaae323ce5b84d660f19695820df3b57ad21d74122fc0848d53435ec17d0d441c640b11e58d8008a8b8c5478d7a1783531365569753248416b795152694137704d677a674c6a39476761424a454a61387a6d7839647a7155446136577851504a3832676855584151a67ceccfa84049b8789226982c84e90a8e05e890bfbae73cbf987bf5ebe21c648d2771d178bc07e9002aaca2c01a953a2c06f8f2dfa2dc34230625d25bbc8601"
+    }
+  },
+  "transactions": [
+    {
+      "data": {
+        "sourceState": {
+          "predicate": "83008100982102187e185c18cd01185518781896189f18eb18b41824186818f818d018be185418c618b31893183118b71828185d1888040d185f0b18a91860186a18a4",
+          "data": [
+            65,
+            108,
+            105,
+            99,
+            101,
+            39,
+            115,
+            32,
+            116,
+            111,
+            107,
+            101,
+            110
+          ]
+        },
+        "recipient": "DIRECT://00002a96753c6c7183d048dfb543e8dc93d41f80fb9bd296e74edd5d9a3c67844470",
+        "salt": "7472616e736665725f73616c745f31373630343831363438383230",
+        "recipientDataHash": "0000d10381ea98b49d9ad5c1fd0b263c9ac7c3ef164211ddf19da0377ee075385c9c",
+        "nametags": []
+      },
+      "inclusionProof": {
+        "merkleTreePath": {
+          "root": "00004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a",
+          "steps": [
+            {
+              "path": "115793064178961574364986318914000385575638994995036384343830706029155230848499",
+              "sibling": [
+                "83fd3960e1f67673d0bba5dd8cdd9f61bd4eed3fa2eba63837aa2f524d257419"
+              ],
+              "branch": [
+                "00006c0f4fb1ae3867a4f9d660344188080d5fd3de028490635b824c3b66555a3292"
+              ]
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "b1fa6021c3493b404519f6911efe12a78ea05a278cc7d272591f081d4c9d24c6"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "37f876781f584e755fdf61a652738884b6f960dde6fd45cfe4e41279e308d7a8"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "d8cfba01e7a8ec8bd3e8498e23c8544b60edf06db7d695f5b8abc14ab997590b"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "e1f72a6c97b80df44c34491f6a67926deb5d348a4a36d2a7f37e6b5880afb00d"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "8ad89f7bee1337ef371e17aa9c171c5d1997895a93dacea1e5d5b72b3039b856"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "6cd858612bc9aa2ff8648e6ec932bb31bb1778cfecd3ec4f2c7aa358e5baf581"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "30bf3a29840836a9368c56f9c18beb0665d66a58db2de13c8f10e0d6cc6e8ab9"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "f86c3a6c57b5f700d88fa40c5bafc484e08fb931c48e55dc6dc7cf0cdf4f8d5b"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "ba2249336c0278ed01303d506e39a7ee4f748cefd458b41c89473cc6ffb9ffc1"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "1ff84ea9f0fcc699dcc3004dab58f13880658091eee460d40394db99a945af04"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "fd64874168def0b1ca213f8fbf27a25acbd2d9da29e23de20a978a5463806953"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "fa4eddb1219d2baa41d81ab749142306300c226bc361f210a2098e36c9fe7f2e"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "9e3c58b1521a0f9e2ee54a09f3569400e22524e6669d061422bbe5a16507d0d5"
+              ],
+              "branch": []
+            },
+            {
+              "path": "2",
+              "sibling": [
+                "c5d18cfa12a79b8de4d5d90e838a1c253d01a7e2f85a20389a96c214fe732119"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "16071b61f8a5c4121149512d37fbb2ed8e27c663a364decc58c3d47200008c73"
+              ],
+              "branch": []
+            },
+            {
+              "path": "3",
+              "sibling": [
+                "2bd141b926fbbfd55a4bb7634ef19b144fbb2c2352c83756cb162004f539abb0"
+              ],
+              "branch": []
+            }
+          ]
+        },
+        "authenticator": {
+          "algorithm": "secp256k1",
+          "publicKey": "027e5ccd015578969febb42468f8d0be54c6b39331b7285d88040d5f0ba9606aa4",
+          "signature": "0146d89d00f808d413e6cffdc5c2158b74e6aeefc1d4f1f4e4991927e234af161dc2ae01926c06459b3b3d91af0d294fe4cba4909fb4b85487a375f2efb098c901",
+          "stateHash": "0000e070fbd5093786e306c1477b96a93b0c03c8b7010ef5435dab419b7176aa5f99"
+        },
+        "transactionHash": "0000da5012e040d176aa2ecb296bfb3391343a6ccd54300ab4dcfb8e89fe7143566e",
+        "unicityCertificate": "d903ef8701d903f08a011a0008f94000582200004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a582200004880c0ca67d9bc077f9d22692ecdd17f160a2e43582546e9df493aa0e81caf6a401a68eed16af600f65820a087b60cf6f37bc61eedc49df8d710af40b792ad6999abcd8ec31dab8c7aae35582006fb06b1e4a90313b8017f19b5586dbb9e1a6fd50b9701d8f2b3b41efed1c15382418080d903f683010780d903e98801031a0035d941001a68eed16d58209caf3b32d42ecb669c9756ec332be8bb269f2c4a3beaae323ce5b84d660f19695820df3b57ad21d74122fc0848d53435ec17d0d441c640b11e58d8008a8b8c5478d7a1783531365569753248416b795152694137704d677a674c6a39476761424a454a61387a6d7839647a7155446136577851504a3832676855584151a67ceccfa84049b8789226982c84e90a8e05e890bfbae73cbf987bf5ebe21c648d2771d178bc07e9002aaca2c01a953a2c06f8f2dfa2dc34230625d25bbc8601"
+      }
+    }
+  ],
+  "nametags": [],
+  "version": "2.0"
+}
