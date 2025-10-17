@@ -2,9 +2,19 @@
 // Reads a token JSON file and verifies it in zero-knowledge
 use methods::{GUEST_NDP_ELF, GUEST_NDP_ID};
 use risc0_zkvm::{default_prover, ExecutorEnv, ProverOpts};
+use serde::{Deserialize, Serialize};
 use std::time::Instant;
 use std::fs;
 use std::env;
+
+/// Public outputs from token verification
+#[derive(Serialize, Deserialize)]
+struct TokenOutputs {
+    token_id: Vec<u8>,
+    token_type: Vec<u8>,
+    state_hash: Vec<u8>,
+    transaction_count: u32,
+}
 
 fn main() {
     // Initialize tracing
@@ -45,7 +55,11 @@ fn main() {
     let start = Instant::now();
 
     // Use fast prover with poseidon2 hash function
-    let opts = ProverOpts::fast().with_hashfn("poseidon2".to_string());
+    // ReceiptKind::Groth16
+    // let opts = ProverOpts::fast().with_hashfn("poseidon2".to_string());
+    // fast() / succinct() / composite() / groth16() - needs docker; not supported on ARM
+    let opts = ProverOpts::fast();
+
 
     // Generate proof
     let prove_info = prover
@@ -66,20 +80,15 @@ fn main() {
     println!("  Seal size: {} bytes", receipt.seal_size());
     println!("  Receipt inner: {:?}", receipt.inner);
 
-    // Decode public outputs from journal (all as hex strings)
+    // Decode public outputs from journal
     println!("\nPublic Outputs:");
 
-    let token_id: String = receipt.journal.decode().unwrap();
-    println!("  Token ID: {}", token_id);
-
-    let mint_tx_hash_hex: String = receipt.journal.decode().unwrap();
-    println!("  Mint TX hash: {}", mint_tx_hash_hex);
-
-    let last_state_hash_hex: String = receipt.journal.decode().unwrap();
-    println!("  Last state hash: {}", last_state_hash_hex);
-
-    let num_txs: u32 = receipt.journal.decode().unwrap();
-    println!("  Number of transactions: {}", num_txs);
+    let outputs: TokenOutputs = receipt.journal.decode().unwrap();
+    println!("  Token ID: {}", hex::encode(&outputs.token_id));
+    println!("  Token type: {} ({})", hex::encode(&outputs.token_type),
+             String::from_utf8_lossy(&outputs.token_type));
+    println!("  Last state hash: {}", hex::encode(&outputs.state_hash));
+    println!("  Number of transactions: {}", outputs.transaction_count);
 
     // Verify the receipt
     println!("\nVerifying receipt...");
@@ -88,5 +97,5 @@ fn main() {
         std::process::exit(1);
     });
 
-    println!("✅ Token verification complete and receipt verified!");
+    println!("Token verification complete and receipt verified!");
 }

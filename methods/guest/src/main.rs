@@ -1,6 +1,5 @@
 //! Token Verification Guest Program for RISC Zero zkVM
 //!
-//! This program verifies Unicity Protocol tokens in zero-knowledge.
 //! It reads a token from stdin, verifies it, and commits public outputs:
 //! - Token ID
 //! - Mint transaction hash
@@ -16,6 +15,15 @@ use serde::{Deserialize, Serialize};
 use unicity_sdk::types::bft::RootTrustBase;
 use unicity_sdk::types::token::Token;
 use unicity_sdk::types::transaction::MintTransactionData;
+
+/// Public outputs from token verification
+#[derive(Serialize, Deserialize)]
+struct TokenOutputs {
+    token_id: Vec<u8>,
+    token_type: Vec<u8>,
+    state_hash: Vec<u8>,
+    transaction_count: u32,
+}
 
 const DEFAULT_TRUST_BASE: &str = r#"{
     "version": 1,
@@ -39,49 +47,35 @@ const DEFAULT_TRUST_BASE: &str = r#"{
 }"#;
 
 
-
 risc0_zkvm::guest::entry!(main);
 
 fn main() {
-    // logging setup basically
-    // unicity_sdk::init();
+    // Read token JSON from host
+    let token_json: String = env::read();
 
-    let token_json: String = env::read();  // fed by host
+    let token: Token<MintTransactionData> = serde_json::from_str(&token_json)
+        .expect("Failed to parse token JSON");
 
-    let token: Token<MintTransactionData> = serde_json::from_str(&stdin_input)
-        .map_err(|e| format!("Failed to parse token JSON: {}", e))?;
+    let trust_base = RootTrustBase::from_json(&DEFAULT_TRUST_BASE.to_string())
+        .expect("Failed to parse trust base JSON");
 
-    let trust_base_json = DEFAULT_TRUST_BASE.to_string();
+    token.verify_with_trust_base(&trust_base)
+        .expect("Failed token verification");
 
-    let trust_base = RootTrustBase::from_json(&trust_base_json)
-        .map_err(|e| format!("Failed to parse trust base JSON: {}", e))?;
+    // Extract and commit public outputs
+    let token_id = token.id().expect("Failed to get token ID");
+    let token_type = token.genesis.data.token_type.as_bytes();
+    let state_hash = token.state.hash().expect("Failed to get state hash");
+    // Count genesis (mint) + transfer transactions
+    let transaction_count = 1 + token.transactions.len() as u32;
 
-    match token.verify_with_trust_base(&trust_base) {
-        Ok(_) => {
-            let token_id = token.id()?;
-            let token_type = token.genesis.data.token_type.as_bytes();
-            let transaction_count = token.transactions.len();
-            let state_hash = token.state.hash()?;
+    // Create output struct and commit as single value
+    let outputs = TokenOutputs {
+        token_id: token_id.as_bytes().to_vec(),
+        token_type: token_type.to_vec(),
+        state_hash: state_hash.imprint(),
+        transaction_count,
+    };
 
-            hex_commit(&token_id);
-            hex_commit(&token_type);
-            hex_commit(&transaction_count);
-            hex_commit(&state_hash.imprint());
-
-            Ok(())
-        }
-        Err(e) => {
-            panic!("Failed token verification: {}", e);
-        }
-    }
-}
-
-/// Convert bytes to hex string
-fn hex_commit(bytes: &[u8]) -> String {
-    let mut s = String::with_capacity(bytes.len() * 2);
-    for byte in bytes {
-        use core::fmt::Write;
-        write!(&mut s, "{:02x}", byte).unwrap();
-    }
-    env::commit(&s)
+    env::commit(&outputs);
 }
